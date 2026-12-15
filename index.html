@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Список для чтения</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <h1>Список для чтения</h1>
+      <p class="subtitle">Добавляйте записи и отмечайте прочитанное.</p>
+    </header>
+
+    <section class="workspace" aria-labelledby="list-heading">
+      <div id="storage-warning" class="warning" role="alert" hidden></div>
+      <form id="add-form" novalidate>
+        <label for="title-input">Что хотите прочитать?</label>
+        <div class="input-row">
+          <input id="title-input" name="title" type="text" placeholder="Например, название книги" autocomplete="off" aria-describedby="input-error">
+          <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Добавить</button>
+        </div>
+        <p id="input-error" class="input-error" role="alert"></p>
+      </form>
+
+      <div class="list-header">
+        <h2 id="list-heading">Записи: <span id="total-count" class="count">0</span></h2>
+        <div class="filters" aria-label="Фильтр записей">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" class="filter" data-filter="unread" aria-pressed="false">К прочтению</button>
+          <button type="button" class="filter" data-filter="read" aria-pressed="false">Прочитано</button>
+        </div>
+      </div>
+
+      <ul id="reading-list" class="reading-list" aria-label="Записи для чтения"></ul>
+      <div id="empty-state" class="empty-state" role="status">
+        <p id="empty-title" class="empty-title"></p>
+        <p id="empty-description" class="empty-description"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
